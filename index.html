@@ -373,8 +373,7 @@ img[data-still].in{opacity:1}
 .tm-row{display:flex;width:max-content;animation:tmMove var(--tm-dur,90s) linear infinite}
 .tm-track:hover .tm-row,.tm-track:focus-within .tm-row,.tm-track.off .tm-row{animation-play-state:paused}
 @keyframes tmMove{to{transform:translateX(-50%)}}
-.tm-row li{flex:none;width:clamp(286px,29vw,380px);padding-right:14px;display:flex}
-.tm-row .card{flex:1;display:flex;flex-direction:column}
+.tm-row li{flex:none;width:clamp(286px,29vw,380px);margin-right:clamp(16px,1.8vw,26px);display:flex;flex-direction:column}
 .tm-row blockquote{margin:14px 0 18px}
 .tm-row p{font-size:15px;line-height:1.6;color:var(--fg)}
 .tm-row footer{margin-top:auto;display:flex;align-items:center;gap:12px;font:600 14px/1.2 var(--text);color:#fff}
