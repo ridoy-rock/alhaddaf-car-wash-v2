@@ -368,21 +368,23 @@ img[data-still].in{opacity:1}
   .band .wrap{padding-block:8px 0}
 }
 
-/* reviews */
-.tm-wall{columns:3;column-gap:14px;margin-top:clamp(30px,4vw,48px)}
-.tm-wall li{break-inside:avoid;margin-bottom:14px}
-.tm-wall blockquote{margin:14px 0 18px}
-.tm-wall p{font-size:15px;line-height:1.6;color:var(--fg)}
-.tm-wall footer{display:flex;align-items:center;gap:12px;font:600 14px/1.2 var(--text);color:#fff}
-.tm-wall cite{font-style:normal}
+/* reviews: one row that slides right to left on its own; it pauses under the pointer */
+.tm-track{position:relative;margin:clamp(30px,4vw,48px) calc(50% - 50vw) 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#0000 0%,#000 7%,#000 93%,#0000 100%);mask-image:linear-gradient(90deg,#0000 0%,#000 7%,#000 93%,#0000 100%)}
+.tm-row{display:flex;width:max-content;animation:tmMove var(--tm-dur,90s) linear infinite}
+.tm-track:hover .tm-row,.tm-track:focus-within .tm-row,.tm-track.off .tm-row{animation-play-state:paused}
+@keyframes tmMove{to{transform:translateX(-50%)}}
+.tm-row li{flex:none;width:clamp(286px,29vw,380px);padding-right:14px;display:flex}
+.tm-row .card{flex:1;display:flex;flex-direction:column}
+.tm-row blockquote{margin:14px 0 18px}
+.tm-row p{font-size:15px;line-height:1.6;color:var(--fg)}
+.tm-row footer{margin-top:auto;display:flex;align-items:center;gap:12px;font:600 14px/1.2 var(--text);color:#fff}
+.tm-row cite{font-style:normal}
 .av{flex:none;width:34px;height:34px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--line-hi);background:#0a222c;color:var(--aqua);font:700 11px/1 var(--mono);letter-spacing:.04em}
 .stars{color:var(--yel);letter-spacing:.16em;font-size:13px;white-space:nowrap}
-.tm-all{display:none}
-@media(max-width:1000px){.tm-wall{columns:2}}
-@media(max-width:640px){
-  .tm-wall{columns:1}
-  .tm-wall:not(.all) li:nth-child(n+5){display:none}
-  .tm-wall:not(.all) + .after .tm-all{display:inline-flex}
+@media (prefers-reduced-motion: reduce){
+  .tm-track{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-mask-image:none;mask-image:none;padding-inline:var(--gut) var(--gutr)}
+  .tm-row{animation:none}
+  .tm-row li{scroll-snap-align:start}
 }
 
 /* faq */
@@ -796,7 +798,7 @@ img[data-still].in{opacity:1}
       <p class="lead">Join over 1,200 satisfied customers across Dubai (98% Satisfaction Rate)</p>
       <dl class="chips"><div><dt>Rating</dt><dd>4.9/5</dd></div><div><dt>Customers</dt><dd>1,200+</dd></div><div><dt>Satisfaction</dt><dd>98%</dd></div></dl>
     </div>
-    <ul class="tm-wall" id="tm-wall">
+    <div class="tm-track" id="tm-track" role="region" aria-label="Customer reviews"><ul class="tm-row" id="tm-row">
       <li class="card"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote><p>“Best car wash in Dubai! Their experienced team delivered an incredible Platinum Wash—my car shines like new inside and out. Affordable prices, perfect details, and top-quality service. Highly recommend and will return!”</p></blockquote><footer><span class="av" aria-hidden="true">SK</span><cite>Sudip Khatri</cite></footer></li>
       <li class="card"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote><p>“Outstanding mobile service with exceptional attention to detail. My car has never looked this clean. Professional, efficient team takes pride in their work. Without doubt, the best car wash in Dubai. Highly recommended!”</p></blockquote><footer><span class="av" aria-hidden="true">PM</span><cite>prince mehedi</cite></footer></li>
       <li class="card"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote><p>“Great mobile car wash at home—super convenient anywhere in Dubai. No need to search "car wash near me" anymore. Expert deep cleaning for busy people. Honestly the best car wash service in Dubai!”</p></blockquote><footer><span class="av" aria-hidden="true">MH</span><cite>M Emam Hossein</cite></footer></li>
@@ -806,8 +808,8 @@ img[data-still].in{opacity:1}
       <li class="card"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote><p>“Beyond impressed with interior detailing—toughest stains gone, seats spotless like new. Exceptional service, great attention to detail, efficiency, and competitive price. Highly recommend!”</p></blockquote><footer><span class="av" aria-hidden="true">AR</span><cite>Ajmal Roshil</cite></footer></li>
       <li class="card"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote><p>“Excellent team—Arid, Nasir, and Mallick were superb professionals. Removed tough stains and odors from my car patiently and thoroughly, despite late call. Shiny results—highly recommend!”</p></blockquote><footer><span class="av" aria-hidden="true">AJ</span><cite>Ashwin Jokhoo</cite></footer></li>
       <li class="card"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote><p>“Best car wash in Dubai! Unbelievable before-and-after from deep detailing &amp; polishing—car looks brand new. Love the mobile service. Highly recommend Alhaddaf!”</p></blockquote><footer><span class="av" aria-hidden="true">AJ</span><cite>Al Jabir</cite></footer></li>
-    </ul>
-    <div class="after"><button class="btn line tm-all" type="button" id="tm-all">Show all 9 reviews</button><a class="btn line" href="#book-now">Book with Confidence <i>→</i></a></div>
+    </ul></div>
+    <div class="after"><a class="btn line" href="#book-now">Book with Confidence <i>→</i></a></div>
   </div>
 </section>
 
@@ -1068,7 +1070,19 @@ img[data-still].in{opacity:1}
     window.addEventListener('resize', bTick);
     bTick();
   }
-  [['tm-all', 'tm-wall'], ['ar-all', 'ar-flow']].forEach(function (p) {
+  // reviews: a second copy of the row follows the first, so the slide loops without a gap; it runs only while on screen
+  (function () {
+    var track = document.getElementById('tm-track'), row = document.getElementById('tm-row');
+    if (!track || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    Array.prototype.slice.call(row.children).forEach(function (li) {
+      var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.inert = true; row.appendChild(c);
+    });
+    function speed() { row.style.setProperty('--tm-dur', (row.scrollWidth / 2 / 42).toFixed(1) + 's'); }   // about 42 px a second
+    speed(); window.addEventListener('resize', speed);
+    track.classList.add('off');
+    new IntersectionObserver(function (e) { track.classList.toggle('off', !e[0].isIntersecting); }).observe(track);
+  })();
+  [['ar-all', 'ar-flow']].forEach(function (p) {
     var b = document.getElementById(p[0]);
     if (b) b.addEventListener('click', function () { document.getElementById(p[1]).classList.add('all'); });
   });
